@@ -94,6 +94,8 @@ marquee {
 .button88,
 .counter {
   display: inline-block;
+  /* Top, not baseline: the phone layout gives .counter overflow: hidden, which moves its baseline. */
+  vertical-align: top;
   margin: 2px;
   padding: 3px 8px;
   border: 2px outset #fff;
@@ -409,5 +411,14 @@ button:active {
 
   .footer {
     overflow-wrap: anywhere;
+  }
+}
+
+/* Keeps all the badges, the visitor counter included, on one line on the narrowest phones. */
+@media (max-width: 359px) {
+  .button88,
+  .counter {
+    padding: 3px 4px;
+    font-size: 10px;
   }
 }
