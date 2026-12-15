@@ -350,12 +350,6 @@ function showRandomMemeGif() {
   reactionBox.hidden = false;
 }
 
-function trackCalculateEvent() {
-  if (typeof window.va === "function") {
-    window.va("event", { name: "Calculate" });
-  }
-}
-
 async function loadExchangeRates() {
   try {
     const response = await fetch("https://open.er-api.com/v6/latest/USD", { cache: "no-store" });
@@ -427,7 +421,6 @@ form.addEventListener("submit", (event) => {
   event.preventDefault();
   updateCalculator();
   showRandomMemeGif();
-  trackCalculateEvent();
 });
 
 updateCalculator();

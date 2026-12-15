@@ -14,7 +14,6 @@ Live site: https://how-rich-are-you.apoorvdarshan.com/
 - Most-used currency dropdown with flags.
 - 100-item broke/rich meme GIF reaction pool from bundled files plus hardcoded Giphy/Tenor media URLs.
 - One shuffled random GIF appears only after each calculation.
-- Vercel Web Analytics for deployed page views and a `Calculate` custom event.
 - Old-school visible visitor counter from `visits.apoorvdarshan.com`: it counts each browser at most once a day and appears once the count loads.
 - Open Graph and Twitter/X preview image at `assets/og-image.jpg`.
 
@@ -25,6 +24,10 @@ python3 -m http.server 3000
 ```
 
 Then open `http://localhost:3000`.
+
+## Deploy
+
+The site is served as static assets by Cloudflare Workers (`wrangler.jsonc`). Every push to `main` deploys through Workers Builds, which runs `npm run build` (copies the site into `dist/`) and then `npx wrangler deploy`. Cloudflare Web Analytics is turned on for the domain, so Cloudflare adds its cookieless beacon to the page at the edge; the code in this repo loads no analytics.
 
 ## Data Notes
 
