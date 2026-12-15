@@ -15,7 +15,7 @@ Live site: https://how-rich-are-you.apoorvdarshan.com/
 - 100-item broke/rich meme GIF reaction pool from bundled files plus hardcoded Giphy/Tenor media URLs.
 - One shuffled random GIF appears only after each calculation.
 - Vercel Web Analytics for deployed page views and a `Calculate` custom event.
-- Old-school visible visitor counter that increments once per page load.
+- Old-school visible visitor counter from `visits.apoorvdarshan.com`: it counts each browser at most once a day and appears once the count loads.
 - Open Graph and Twitter/X preview image at `assets/og-image.jpg`.
 
 Run it locally:

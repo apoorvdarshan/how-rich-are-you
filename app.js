@@ -1,6 +1,7 @@
 const WORLD_POPULATION = 8_293_000_000;
-const VISITOR_COUNTER_URL = "https://api.counterapi.dev/v1/apoorvdarshan-how-rich-are-you/site-refreshes/up";
-const LOCAL_VISITOR_COUNT_KEY = "how-rich-are-you-refresh-count";
+const VISITS_URL = "https://visits.apoorvdarshan.com/v1/how-rich-are-you";
+const VISIT_DAY_KEY = "visit-day";
+const OLD_VISITOR_COUNT_KEY = "how-rich-are-you-refresh-count";
 
 const fallbackRatesPerUsd = {
   AED: 3.67,
@@ -252,35 +253,51 @@ function compact(value) {
   }).format(value);
 }
 
-function formatVisitorCount(value) {
-  const count = Math.max(0, Number(value) || 0);
-  return String(count).padStart(7, "0");
+function formatVisits(count) {
+  return new Intl.NumberFormat("en-US").format(count) + (count === 1 ? " visitor" : " visitors");
 }
 
-function incrementLocalVisitorCount() {
+// Public visitor count. Runs only on the deployed site and counts this browser at most once a day.
+function loadVisits(onCount) {
+  if (location.protocol !== "https:" || /^(localhost|127\.|\[::1\])/.test(location.hostname)) return;
+
+  const today = new Date().toISOString().slice(0, 10);
+  let counted = false;
+
   try {
-    const storedCount = Number(window.localStorage.getItem(LOCAL_VISITOR_COUNT_KEY)) || 0;
-    const nextCount = storedCount + 1;
-    window.localStorage.setItem(LOCAL_VISITOR_COUNT_KEY, String(nextCount));
-    return nextCount;
+    counted = window.localStorage.getItem(VISIT_DAY_KEY) === today;
   } catch {
-    return 1;
+    // Storage is blocked: only read the count, so this browser can't inflate it.
+    counted = true;
   }
+
+  fetch(VISITS_URL, { method: counted ? "GET" : "POST", headers: { Accept: "application/json" } })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((data) => {
+      if (!data || typeof data.visits !== "number" || data.visits <= 0) return;
+
+      try {
+        window.localStorage.setItem(VISIT_DAY_KEY, today);
+      } catch {
+        // Storage is blocked: still show the count.
+      }
+
+      onCount(data.visits);
+    })
+    .catch(() => {});
 }
 
-async function updateVisitorCount() {
+function showVisits(count) {
+  visitorCountOutput.textContent = formatVisits(count);
+  visitorCountOutput.hidden = false;
+}
+
+// The old counter's local fallback kept a refresh count in storage; nothing reads it any more.
+function forgetOldVisitorCount() {
   try {
-    const response = await fetch(VISITOR_COUNTER_URL, { cache: "no-store" });
-    const data = await response.json();
-
-    if (!response.ok || typeof data.count !== "number") {
-      throw new Error("Visitor counter response was not usable");
-    }
-
-    visitorCountOutput.textContent = formatVisitorCount(data.count);
+    window.localStorage.removeItem(OLD_VISITOR_COUNT_KEY);
   } catch {
-    visitorCountOutput.textContent = formatVisitorCount(incrementLocalVisitorCount());
-    visitorCountOutput.title = "local fallback";
+    // Storage is blocked, so there is nothing to remove.
   }
 }
 
@@ -401,7 +418,8 @@ function updateCalculator() {
 
 populateCurrencies();
 loadExchangeRates();
-updateVisitorCount();
+forgetOldVisitorCount();
+loadVisits(showVisits);
 
 form.addEventListener("input", updateCalculator);
 form.addEventListener("change", updateCalculator);
