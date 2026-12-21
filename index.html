@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>How Rich Are You?</title>
+    <meta name="description" content="A tiny 90s-style income rank calculator.">
+    <link rel="canonical" href="https://apoorvdarshan.github.io/how-rich-are-you/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://apoorvdarshan.github.io/how-rich-are-you/">
+    <meta property="og:title" content="How Rich Are You?">
+    <meta property="og:description" content="A tiny 90s-style income rank calculator.">
+    <meta property="og:image" content="https://apoorvdarshan.github.io/how-rich-are-you/assets/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://apoorvdarshan.github.io/how-rich-are-you/assets/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="How Rich Are You? retro income calculator preview">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How Rich Are You?">
+    <meta name="twitter:description" content="A tiny 90s-style income rank calculator.">
+    <meta name="twitter:image" content="https://apoorvdarshan.github.io/how-rich-are-you/assets/og-image.jpg">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <center>
+      <table class="page-table" cellpadding="8" cellspacing="0" border="3">
+        <colgroup>
+          <col class="form-col">
+          <col class="result-col">
+        </colgroup>
+        <tr>
+          <td class="masthead" colspan="2">
+            <h1>How Rich Are You?</h1>
+            <p class="tagline">how rich/poor are you vs world population?</p>
+            <marquee scrollamount="4">*** enter income money below *** rough global rank *** best viewed in 800x600 ***</marquee>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="badges" colspan="2">
+            <span class="button88 blink">NEW!</span>
+            <span class="button88">NO COOKIES</span>
+            <span class="button88">1996 MODE</span>
+            <span class="counter" id="visitorCount" title="Counts each browser at most once a day" hidden></span>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="box form-box" width="34%" valign="top">
+            <form id="incomeForm">
+              <table width="100%" cellpadding="4" cellspacing="0" border="0">
+                <tr>
+                  <td colspan="2"><b>Enter Income Money:</b></td>
+                </tr>
+                <tr>
+                  <td colspan="2">
+                    <input id="incomeAmount" type="number" min="0" step="100" value="50000">
+                  </td>
+                </tr>
+                <tr>
+                  <td><b>Currency</b></td>
+                  <td><b>Period</b></td>
+                </tr>
+                <tr>
+                  <td>
+                    <select id="currency">
+                      <option value="USD">USD - US Dollar</option>
+                    </select>
+                  </td>
+                  <td>
+                    <select id="period">
+                      <option value="year">Year</option>
+                      <option value="month">Month</option>
+                      <option value="week">Week</option>
+                      <option value="day">Day</option>
+                    </select>
+                  </td>
+                </tr>
+                <tr>
+                  <td colspan="2">
+                    <button type="submit">Calculate Now!</button>
+                  </td>
+                </tr>
+              </table>
+            </form>
+          </td>
+
+          <td class="box result-box" width="66%" valign="top">
+            <div class="result-grid">
+              <div class="numbers-box">
+                <p class="small-title">YOUR WORLD CASH RANK:</p>
+                <div class="percent" id="percentile">95.9%</div>
+                <p><b>richer than humans:</b> <span id="peopleBelow">7.95B</span></p>
+                <div class="meter" aria-label="Income percentile meter">
+                  <span id="meterFill"></span>
+                </div>
+                <table class="stats" width="100%" cellpadding="4" cellspacing="0" border="1">
+                  <tr>
+                    <td>Rank</td>
+                    <td id="rank">#340.97M / 8.29B</td>
+                  </tr>
+                  <tr>
+                    <td>Class</td>
+                    <td id="cyberClass">VERY RICH</td>
+                  </tr>
+                </table>
+              </div>
+              <div class="reaction-box" id="reactionBox" hidden>
+                <p class="small-title">RANDOM CALCULATE GIF:</p>
+                <img id="reactionGif" class="reaction-gif" alt="Random money reaction gif" width="360" height="210">
+              </div>
+            </div>
+          </td>
+        </tr>
+
+        <tr>
+          <td class="footer" colspan="2">
+            <a href="https://github.com/apoorvdarshan/how-rich-are-you">github</a> |
+            <a href="https://www.linkedin.com/in/apoorvdarshan/">linkedin</a> |
+            <a href="https://x.com/apoorvdarshan">x @apoorvdarshan</a>
+            <br>
+            rough estimate only. no income data saved.
+          </td>
+        </tr>
+      </table>
+    </center>
+
+    <script src="app.js"></script>
+  </body>
+</html>
