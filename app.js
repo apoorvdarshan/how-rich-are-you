@@ -1,6 +1,6 @@
 const WORLD_POPULATION = 8_293_000_000;
 const VISITS_URL = "https://visits.apoorvdarshan.com/v1/how-rich-are-you";
-const VISIT_DAY_KEY = "visit-day";
+const VISIT_DAY_KEY = "how-rich-are-you:visit-day";
 const OLD_VISITOR_COUNT_KEY = "how-rich-are-you-refresh-count";
 
 const fallbackRatesPerUsd = {

@@ -4,7 +4,7 @@ A dependency-free 90s-style web calculator that turns income into a playful glob
 
 ![How Rich Are You? Open Graph preview](assets/og-image.jpg)
 
-Live site: https://how-rich-are-you.apoorvdarshan.com/
+Live site: https://apoorvdarshan.github.io/how-rich-are-you/
 
 ## Features
 
@@ -27,7 +27,7 @@ Then open `http://localhost:3000`.
 
 ## Deploy
 
-The site is served as static assets by Cloudflare Workers (`wrangler.jsonc`). Every push to `main` deploys through Workers Builds, which runs `npm run build` (copies the site into `dist/`) and then `npx wrangler deploy`. Cloudflare Web Analytics is turned on for the domain, so Cloudflare adds its cookieless beacon to the page at the edge; the code in this repo loads no analytics.
+Run `npm run deploy` to build `dist/` and publish it to the `gh-pages` branch on GitHub Pages.
 
 ## Data Notes
 
